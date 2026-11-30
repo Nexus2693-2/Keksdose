@@ -5,7 +5,9 @@
   "description": "Plätzchen-Rezepte als statische Website",
   "scripts": {
     "dev": "python3 -m http.server 3000 --bind 0.0.0.0 --directory public",
-    "dev:workers": "wrangler dev --config wrangler.local.jsonc --port 8788"
+    "dev:workers": "wrangler dev --config wrangler.local.jsonc --port 8788",
+    "stamp": "node tools/stamp.mjs",
+    "deploy": "node tools/stamp.mjs && wrangler pages deploy public --project-name keksdose --branch main"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

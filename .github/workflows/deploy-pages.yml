@@ -1,0 +1,72 @@
+name: Website veröffentlichen
+
+# Jeder Push auf main, der die Website betrifft, geht automatisch nach
+# Cloudflare Pages. Vorher setzt tools/stamp.mjs die Rezeptzahl in den Seiten
+# und die Offline-Version in sw.js; danach wird die Live-Adresse geprüft.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'tools/stamp.mjs'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Cloudflare-Zugang prüfen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN fehlt. GitHub → Settings → Secrets and variables → Actions → New repository secret anlegen."
+            exit 1
+          fi
+
+      - name: Rezeptzahl und Offline-Version stempeln
+        run: node tools/stamp.mjs --sha "$GITHUB_SHA"
+
+      - name: Nach Cloudflare Pages hochladen
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: df0703351756cf48417d2718712eb535
+        run: |
+          npx wrangler pages deploy public \
+            --project-name keksdose \
+            --branch main \
+            --commit-hash "$GITHUB_SHA" \
+            --commit-message "Website ${GITHUB_SHA:0:7}" \
+            --commit-dirty
+
+      - name: Live-Adresse prüfen
+        run: |
+          want=$(sha256sum public/recipes.js | cut -d' ' -f1)
+          for i in 1 2 3 4 5 6; do
+            have=$(curl -fsS "https://keksdose.pages.dev/recipes.js?stand=$(date +%s)" | sha256sum | cut -d' ' -f1)
+            if [ "$want" = "$have" ]; then
+              echo "Live: recipes.js stimmt mit dem Commit überein."
+              exit 0
+            fi
+            echo "Noch nicht durch (Versuch $i) …"
+            sleep 10
+          done
+          echo "::error::Die Live-Adresse liefert noch nicht den neuen Stand."
+          exit 1

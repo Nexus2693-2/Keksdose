@@ -1,6 +1,6 @@
 /* Keksdose – Offline-Hülle für die Küche.
    Bei jeder Veröffentlichung VERSION hochzählen, damit alte Dateien ersetzt werden. */
-const VERSION = 'keksdose-v19-2026-11-27';
+const VERSION = 'keksdose-v20-2026-11-30';
 const SHELL = [
   './',
   './index.html',

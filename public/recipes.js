@@ -1392,6 +1392,139 @@ window.RECIPES = [
       'Auf dem Blech fünf Minuten abkühlen lassen, dann auf ein Gitter heben.'
     ],
     tipp: 'Pistazien nur grob hacken – ganze Stücke machen die Kekse interessanter. Die Cookies sehen nach dem Backen noch etwas weich aus; sie festigen sich beim Abkühlen. In einer Blechdose halten sie sich zwei Wochen.'
+  },
+  {
+    id: 'schokokuchen-ruckzuck',
+    name: 'Schokokuchen ruckzuck',
+    kicker: 'Aus dem Thermomix-Backbuch: alles in den Mixtopf, 1 Minute Stufe 6, ab in die Form.',
+    shape: 'cake',
+    dough: '#6b4326',
+    accent: '#3b2418',
+    tint: '#efe2d2',
+    zeit: 60,
+    stueck: 16,
+    level: 'Einfach',
+    tags: ['Schokolade', 'Gebäck', 'Klassiker'],
+    zutaten: [
+      { m: 200, u: 'g', n: 'Rapsöl, neutral' },
+      { m: 4, u: '', n: 'Eier' },
+      { m: 160, u: 'g', n: 'Zucker' },
+      { m: 1, u: '', n: 'kleiner Apfel' },
+      { m: 1, u: '', n: 'Möhre' },
+      { m: 100, u: 'g', n: 'Haselnüsse' },
+      { m: 100, u: 'g', n: 'Zartbitterschokolade' },
+      { m: 200, u: 'g', n: 'Mehl' },
+      { m: 1, u: 'Päckchen', n: 'Backpulver' },
+      { m: 1, u: 'EL', n: 'Butter zum Einfetten' }
+    ],
+    schritte: [
+      'Den Ofen auf 175 °C Ober-/Unterhitze vorheizen. Eine Gugelhupfform (24 cm) mit Butter einfetten und mit etwas Mehl ausstreuen.',
+      'Öl, Eier, Zucker, Apfel, Möhre, Haselnüsse und Schokolade in den Mixtopf geben und 1 Min./Stufe 6 zerkleinern. Apfel und Möhre sollen fein sein, Nüsse und Schokolade nur grob stückig.',
+      'Mehl und Backpulver zugeben und 10 Sek./Stufe 4 unterrühren. Mit dem Spatel einmal nach unten schieben und noch 5 Sek./Stufe 4 nachrühren, damit kein Mehl am Rand klebt.',
+      'Den Teig in die Form füllen, glatt streichen und 55–60 Minuten backen. Stäbchenprobe: Es soll kein flüssiger Teig mehr kleben. 10 Minuten in der Form stehen lassen, dann auf ein Gitter stürzen.'
+    ],
+    tipp: 'Apfel und Möhre sind der Grund, warum der Kuchen ohne Butter saftig bleibt – deshalb nicht ausdrücken und auch nicht durch mehr Öl ersetzen. Ohne Thermomix Apfel und Möhre fein reiben, Nüsse und Schokolade hacken und alles mit dem Handrührgerät verrühren. Der Kuchen schmeckt am zweiten Tag fast besser; in Folie hält er vier Tage.'
+  },
+  {
+    id: 'marmorkuchen',
+    name: 'Marmorkuchen',
+    kicker: 'Ein Rührteig, zwei Farben – der Klassiker aus der Kastenform.',
+    shape: 'loaf',
+    dough: '#e7c894',
+    accent: '#5b3a24',
+    tint: '#f4e8d4',
+    zeit: 65,
+    stueck: 12,
+    level: 'Mittel',
+    tags: ['Klassiker', 'Schokolade', 'Gebäck'],
+    zutaten: [
+      { m: 250, u: 'g', n: 'weiche Butter' },
+      { m: 200, u: 'g', n: 'Zucker' },
+      { m: 1, u: 'Päckchen', n: 'Vanillezucker' },
+      { m: 1, u: 'Prise', n: 'Salz' },
+      { m: 4, u: '', n: 'Eier' },
+      { m: 375, u: 'g', n: 'Mehl' },
+      { m: 1, u: 'Päckchen', n: 'Backpulver' },
+      { m: 100, u: 'ml', n: 'Milch' },
+      { m: 30, u: 'g', n: 'Kakao' },
+      { m: 3, u: 'EL', n: 'Milch für den Kakaoteig' },
+      { m: 1, u: 'EL', n: 'Butter zum Einfetten' }
+    ],
+    schritte: [
+      'Den Ofen auf 180 °C Ober-/Unterhitze vorheizen. Eine Kastenform (25 cm) einfetten und mit Mehl ausstreuen.',
+      'Butter, Zucker, Vanillezucker und Salz etwa 5 Minuten hell aufschlagen. Die Eier einzeln unterrühren, dann Mehl, Backpulver und Milch abwechselnd kurz einarbeiten.',
+      'Die Hälfte des Teigs in die Form geben. Kakao mit 3 EL Milch glatt rühren und unter die zweite Hälfte rühren.',
+      'Den dunklen Teig löffelweise auf den hellen setzen und mit einer Gabel zwei, drei Mal spiralförmig durchziehen – nicht mehr, sonst verwischt der Marmor.',
+      'Bei 180 °C 55–60 Minuten backen. Nach 45 Minuten mit Backpapier abdecken, wenn die Kruste zu dunkel wird. 10 Minuten in der Form lassen, dann auf ein Gitter stürzen.'
+    ],
+    tipp: 'Den Kakao erst mit warmer Milch zu einer Paste rühren und dann unterheben – so bleibt der dunkle Teig geschmeidig und reißt beim Backen nicht. Die Form nur zu zwei Dritteln füllen, sonst läuft der Kuchen über. In Alufolie gewickelt bleibt er drei Tage saftig.'
+  },
+  {
+    id: 'kaesekuchen',
+    name: 'Käsekuchen',
+    kicker: 'Cremige Quarkfüllung auf dünnem Mürbeteig, ganz ohne Boden aus dem Kühlregal.',
+    shape: 'cake',
+    dough: '#f4e4bf',
+    accent: '#d9a86a',
+    tint: '#f6ecda',
+    zeit: 90,
+    stueck: 12,
+    level: 'Mittel',
+    tags: ['Klassiker', 'Gebäck'],
+    zutaten: [
+      { m: 200, u: 'g', n: 'Mehl' },
+      { m: 1, u: 'TL', n: 'Backpulver' },
+      { m: 80, u: 'g', n: 'Zucker' },
+      { m: 1, u: '', n: 'Ei' },
+      { m: 100, u: 'g', n: 'kalte Butter' },
+      { m: 1000, u: 'g', n: 'Magerquark' },
+      { m: 200, u: 'g', n: 'Zucker für die Füllung' },
+      { m: 1, u: 'Päckchen', n: 'Vanillepuddingpulver' },
+      { m: 4, u: '', n: 'Eier für die Füllung' },
+      { m: 200, u: 'ml', n: 'Sahne' },
+      { m: 2, u: 'EL', n: 'Zitronensaft' },
+      { m: 1, u: 'Prise', n: 'Salz' }
+    ],
+    schritte: [
+      'Den Ofen auf 160 °C Ober-/Unterhitze vorheizen. Eine Springform (26 cm) fetten.',
+      'Mehl, Backpulver und 80 g Zucker mischen. Das Ei und die kalte Butter in Würfeln dazugeben und zügig zu einem glatten Teig verkneten. In die Form drücken, dabei einen kleinen Rand hochziehen.',
+      'Den Quark in einem Tuch oder Sieb kurz abtropfen lassen. Mit 200 g Zucker, Puddingpulver, Eiern, Sahne, Zitronensaft und Salz glatt rühren – nur so lange, bis keine Klümpchen mehr zu sehen sind.',
+      'Die Quarkmasse auf den Boden gießen und glatt streichen. Bei 160 °C 60–70 Minuten backen, bis der Rand fest ist und die Mitte noch leicht wackelt.',
+      'Den Ofen ausschalten, die Tür einen Spalt öffnen und den Kuchen darin 15 Minuten nachziehen lassen. Dann ganz auskühlen lassen – am besten über Nacht im Kühlschrank.'
+    ],
+    tipp: 'Der Kuchen reißt, wenn er zu schnell abkühlt: Ofen aus, Tür einen Spalt offen, dann bei Zimmertemperatur stehen lassen und erst danach kalt stellen. Den Quark vorher abtropfen lassen, sonst wird die Füllung wässrig. Mit einem nassen Messer schneiden, dann bleiben die Stücke sauber.'
+  },
+  {
+    id: 'brownies',
+    name: 'Brownies',
+    kicker: 'Dunkel, dicht und in der Mitte noch weich – ein Blech für die ganze Runde.',
+    shape: 'rect',
+    dough: '#5a3520',
+    accent: '#3b1f16',
+    tint: '#ece2d6',
+    zeit: 35,
+    stueck: 16,
+    level: 'Einfach',
+    tags: ['Schokolade', 'Gebäck', 'Schnell'],
+    zutaten: [
+      { m: 200, u: 'g', n: 'Zartbitterschokolade' },
+      { m: 150, u: 'g', n: 'Butter' },
+      { m: 200, u: 'g', n: 'Zucker' },
+      { m: 1, u: 'Päckchen', n: 'Vanillezucker' },
+      { m: 1, u: 'Prise', n: 'Salz' },
+      { m: 3, u: '', n: 'Eier' },
+      { m: 100, u: 'g', n: 'Mehl' },
+      { m: 30, u: 'g', n: 'Kakao' },
+      { m: 100, u: 'g', n: 'Walnüsse' }
+    ],
+    schritte: [
+      'Den Ofen auf 175 °C Ober-/Unterhitze vorheizen. Eine eckige Form (20 × 20 cm) mit Backpapier auslegen.',
+      'Schokolade und Butter über dem Wasserbad schmelzen und etwas abkühlen lassen.',
+      'Eier, Zucker, Vanillezucker und Salz 3 Minuten hell und schaumig schlagen. Die lauwarme Schokoladenmasse langsam unterrühren.',
+      'Mehl und Kakao darüber sieben und mit einem Teigschaber unterheben, bis gerade kein Mehl mehr zu sehen ist. Die gehackten Walnüsse unterheben.',
+      'In der Form verstreichen und bei 175 °C 22–25 Minuten backen. Die Mitte darf noch feucht glänzen. Vollständig auskühlen lassen und erst dann in 16 Quadrate schneiden.'
+    ],
+    tipp: 'Brownies werden trocken, wenn sie zu lange im Ofen bleiben – die Stäbchenprobe soll feuchte Krümel zeigen, nicht sauber herauskommen. Zum Schneiden das Messer in heißes Wasser tauchen und abwischen, dann werden die Kanten glatt. Luftdicht halten sie sich eine Woche, einzeln eingefroren mehrere Monate.'
   }
 ];
 
@@ -1440,5 +1573,9 @@ window.RECIPE_TRAITS = {
   'schoko-muffins': ['schoko', 'weich', 'gebaeck', 'neu'],
   'vegane-pancakes': ['vegan', 'weich', 'schnell', 'pancake', 'neu'],
   'streuselkuchen': ['fruchtig', 'zimtig', 'klassisch', 'gebaeck', 'neu'],
-  'pistazien-cookies': ['nussig', 'knusprig', 'schoko', 'neu']
+  'pistazien-cookies': ['nussig', 'knusprig', 'schoko', 'neu'],
+  'schokokuchen-ruckzuck': ['schoko', 'weich', 'nussig', 'gebaeck', 'neu'],
+  'marmorkuchen': ['schoko', 'weich', 'klassisch', 'gebaeck', 'neu'],
+  'kaesekuchen': ['weich', 'klassisch', 'gebaeck', 'neu'],
+  'brownies': ['schoko', 'weich', 'nussig', 'gebaeck', 'neu']
 };

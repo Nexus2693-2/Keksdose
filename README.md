@@ -1,7 +1,7 @@
 # Keksdose
 
 Plätzchen-Rezepte als statische Website: HTML, CSS und JavaScript in `public/`, kein Build-Schritt.
-43 Rezepte — Plätzchen, Waffeln, Pancakes und Gebäcke —, Rezept-Finder mit zehn Fragen, Portions-/Ausstecher-Rechner, Preisschätzung je Sorte und Stück, Einkaufsliste, Backplan in fünf Stationen (Teige, Blech-Pipeline, Auskühlen, Fertigstellen, Verpacken) mit Ausstattungs-Auswahl, geführter Backmodus mit Timer und Vorratscheck.
+47 Rezepte — Plätzchen, Waffeln, Pancakes und Gebäcke —, Rezept-Finder mit zehn Fragen, Portions-/Ausstecher-Rechner, Preisschätzung je Sorte und Stück, Einkaufsliste, Backplan in fünf Stationen (Teige, Blech-Pipeline, Auskühlen, Fertigstellen, Verpacken) mit Ausstattungs-Auswahl, geführter Backmodus mit Timer und Vorratscheck.
 Der Backplan rechnet mit Ofenblechen, Team, Tempo, Pause, Zielzeit und Menge je Sorte, lässt sich als Checkliste drucken, per Link teilen und als Kalenderdatei exportieren; nach dem ersten Besuch läuft die Seite auch ohne Netz (PWA).
 
 Die Seite läuft unter **https://keksdose.pages.dev** (Cloudflare Pages, Deploy aus `public/`).
@@ -19,6 +19,8 @@ Die Seite läuft unter **https://keksdose.pages.dev** (Cloudflare Pages, Deploy 
 - `cloudflare/worker.js` – Reserve: Worker `keksdose`, liefert `public/` aus dem Repo und cached am Edge (seine Adresse steht auf keiner Seite)
 - `worker.js` + `sites.manifest.json` – Freebuff-Deploy als Spiegel (Worker liefert `public/` aus)
 - `tools/obtainium-link.mjs` – erzeugt den Obtainium-Ein-Klick-Link aus Adresse und Versionsmuster
+- `tools/stamp.mjs` – setzt vor dem Veröffentlichen „N Rezepte“ aus den Rezeptdaten und die Offline-Version in `sw.js`
+- `.github/workflows/deploy-pages.yml` – veröffentlicht jeden Push auf `main` automatisch und prüft die Live-Adresse
 
 ## Teilen, Drucken, Offline
 
@@ -29,7 +31,7 @@ Die Seite läuft unter **https://keksdose.pages.dev** (Cloudflare Pages, Deploy 
 
 ## Sortiment, Preise und Finder
 
-- **43 Rezepte in vier Sorten:** Plätzchen, Waffeln (Herz- und Apfelwaffeln), Pancakes (auch vegan) und Gebäcke aus dem Ofen (Zimtschnecken, Buchteln, Schoko-Muffins, Streuselkuchen, Pistazien-Cookies). Der Filter „Gebäck“ und der Vorschlag „Waffeln & Pancakes“ im Backplan machen sie auffindbar.
+- **47 Rezepte in vier Sorten:** Plätzchen, Waffeln (Herz- und Apfelwaffeln), Pancakes (auch vegan) und Gebäcke aus dem Ofen (Zimtschnecken, Buchteln, Schoko-Muffins, Streuselkuchen, Pistazien-Cookies, Marmorkuchen, Käsekuchen, Brownies und der **Schokokuchen ruckzuck** nach dem Thermomix-Backbuch: alles außer Mehl und Backpulver in den Mixtopf, 1 Min./Stufe 6, dann 10 Sek./Stufe 4, 175 °C, 60 Minuten. Der Filter „Gebäck“ und die Vorschläge „Waffeln & Pancakes“ und „Kuchen & Blech“ im Backplan machen sie auffindbar.
 - **Motive:** Jede Gebäcksorte hat ihr eigenes SVG-Motiv statt eines wiederverwendeten Kekses: Pancake-Stapel, Muffin mit Papierform, Buchtel mit Marmeladenmitte, Zimtschnecke mit Spirale, Palmier mit Blätterteig-Schichten, Streuselkuchen mit Streuseldecke, Krapfen mit Schokoguss, runde Waffel für die Apfel-Waffeln, Laib fürs Schokoladenbrot. Die Beschriftung nennt den Rezeptnamen.
 - **Preisschätzung:** Jede Karte zeigt die geschätzten Zutatenkosten für die ganze Sorte und je Stück (`PRICE_RULES` in `public/app.js`). Der Rezept-Drawer rechnet beim Skalieren mit, die Einkaufsliste nennt die Summe. Grundlage sind grobe Supermarktpreise pro 100 g, 100 ml oder Stück; Löffel, Päckchen und Prisen werden über `unitGrams` umgerechnet. Es ist eine Hausnummer, kein Kassenbon.
 - **Finder mit zehn Fragen:** Gebäcksorte, Geschmack, Textur, Zeit, Anlass, Ausschlüsse, Aufwand, Menge, Preis und „kenn ich schon“. Vegane, nuss- und schokofreie Wünsche sind harte Ausschlüsse; die drei besten Treffer bekommen zwei Inspirationsvorschläge aus einer anderen Gebäcksorte an die Seite. Jedes Rezept braucht dafür Merkmale in `window.RECIPE_TRAITS`.
@@ -41,7 +43,7 @@ Die Seite läuft unter **https://keksdose.pages.dev** (Cloudflare Pages, Deploy 
 
 ## Bewegung und Bedienung
 
-- **Bewegung ohne Zutun:** Ein Laufband unter dem Startbild zieht mit allen 43 Rezeptnamen langsam vorbei (zwei gleiche Gruppen für die nahtlose Schleife, Dauer aus der Rezeptzahl), der Strich in jedem Vorspann atmet, das Kekslogo im Kopf wiegt sich, hinter den Startkacheln pulsiert ein warmer Schein und feine Krümel treiben darüber. Der Reiter **App** bekommt alle paar Sekunden einen Lichtschein.
+- **Bewegung ohne Zutun:** Ein Laufband unter dem Startbild zieht mit allen 47 Rezeptnamen langsam vorbei (zwei gleiche Gruppen für die nahtlose Schleife, Dauer aus der Rezeptzahl), der Strich in jedem Vorspann atmet, das Kekslogo im Kopf wiegt sich, hinter den Startkacheln pulsiert ein warmer Schein und feine Krümel treiben darüber. Der Reiter **App** bekommt alle paar Sekunden einen Lichtschein.
 - **Einblenden beim Scrollen:** Abschnitte, Rezeptkarten und Tipps kommen mit kurzer Staffelung ins Bild; auf der Startseite atmen die Kekskacheln langsam.
 - **Antwort auf die Maus:** Das Startbild wandert ein Stück mit dem Zeiger (`--px`/`--py`), über jedem Rezeptmotiv sitzt ein warmer Lichtpunkt, der der Maus folgt (`--mx`/`--my`). Beides nur bei feinem Zeiger, nicht auf Touchgeräten und nicht bei `prefers-reduced-motion`.
 - **Direkte Rückmeldung:** Karten bekommen beim Überfahren einen Lichtstreif, Knöpfe geben beim Drücken nach, der Zähler der Einkaufsliste hüpft bei einem neuen Rezept, und eine kurze Meldung am unteren Rand bestätigt „auf die Einkaufsliste“.
@@ -93,15 +95,31 @@ python3 -m http.server 3000 --bind 0.0.0.0 --directory public
 
 Die Seite läuft an einer Adresse: **https://keksdose.pages.dev**
 
+Veröffentlicht wird **automatisch**: Ein Push auf `main`, der `public/` betrifft, löst den Workflow `Website veröffentlichen` aus. Er stempelt Rezeptzahl und Offline-Version (`tools/stamp.mjs`), lädt `public/` nach Cloudflare Pages und prüft danach, ob die Live-Adresse dieselbe `recipes.js` ausliefert.
+
 - **Hauptadresse:** Cloudflare Pages, Projekt `keksdose`. Veröffentlicht wird `public/` per Direct Upload: Dateien hashen (`SHA-256`, erste 32 Zeichen) und hochladen, dann ein Deployment mit dem `manifest` (Pfad → Hash), Branch `main` und Commit-Hash anlegen. Kein Build, kein Git-Zugriff nötig.
 - **Spiegel:** `https://keksdose-em1cqm.freebuff.site` bleibt erreichbar – Deploy über `sites.manifest.json`, danach veröffentlichen.
 - **Reserve:** Der Worker `keksdose` aus `cloudflare/worker.js` liefert denselben Stand unter seiner workers.dev-Adresse; diese Adresse steht auf keiner Seite.
 - Kein Build, keine Umgebungsvariablen. Nur diese beiden Adressen werden gepflegt.
 
+## Automatisch veröffentlichen
+
+Der Workflow läuft bei jedem Push auf `main` (Änderungen in `public/**`, `tools/stamp.mjs` oder am Workflow) und zusätzlich per „Run workflow“. Einmalig einzurichten:
+
+1. Cloudflare → **My Profile → API Tokens → Create Token**, Vorlage **Edit Cloudflare Workers** oder ein eigener Token mit **Account · Cloudflare Pages · Edit**. Der Token wird nirgends im Repository gespeichert.
+2. GitHub → **Settings → Secrets and variables → Actions → New repository secret**: Name `CLOUDFLARE_API_TOKEN`, Wert der Token.
+3. Die Account-ID steht fest im Workflow (`df07…`), sie ist kein Geheimnis.
+
+Was der Workflow selbst übernimmt:
+
+- **Rezeptzahl:** `tools/stamp.mjs` liest die Anzahl aus `public/recipes.js` und setzt „N Rezepte“ in Startseite, Manifest und Download-Seite. Von Hand mitzählen entfällt.
+- **Offline-Hülle:** `VERSION` in `public/sw.js` bekommt Datum und Commit-Kürzel, damit installierte Apps den neuen Stand ziehen; das Hochzählen von Hand entfällt.
+- **Prüfung:** Der letzte Schritt vergleicht die Prüfsumme von `public/recipes.js` mit der Live-Adresse und schlägt fehl, wenn dort noch der alte Stand liegt.
+- **Freebuff-Spiegel:** Er wird nicht mitveröffentlicht (dafür gibt es hier keinen Zugang). Er bleibt der zweite Weg über `sites_deploy`.
+
 ## Nach jeder Änderung
 
 1. Änderung in `public/` umsetzen und lokal prüfen.
-2. Committen und nach `main` pushen — die Historie ist die Dokumentation der Arbeitsschritte.
-3. `public/` nach Cloudflare Pages hochladen (Direct Upload mit Commit-Hash) und die Freebuff-Adresse per `sites_deploy` nachziehen.
-4. Bei jeder Veröffentlichung `VERSION` in `public/sw.js` hochzählen.
-3. Freebuff deployen, veröffentlichen und die Live-Adresse prüfen.
+2. Committen und nach `main` pushen — das genügt, der Workflow veröffentlicht. Die Historie bleibt die Dokumentation der Arbeitsschritte.
+3. Nur wenn der Workflow nicht kann (kein Token hinterlegt): `public/` von Hand nach Cloudflare Pages hochladen und die Freebuff-Adresse per `sites_deploy` nachziehen.
+4. `VERSION` in `public/sw.js` und die Zahl „… Rezepte“ setzt `tools/stamp.mjs` beim Veröffentlichen selbst; im Repository bleiben sie als lesbarer Stand stehen.

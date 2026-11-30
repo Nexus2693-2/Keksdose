@@ -444,6 +444,22 @@
           </g>
         </svg>`;
 
+      case 'cake':
+        return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(r.name)}">
+          <ellipse cx="50" cy="87" rx="38" ry="5.5" fill="rgba(72,44,24,.10)"/>
+          <path d="M15 46 H85 V70 C 85 80, 70 84, 50 84 C 30 84, 15 80, 15 70 Z"
+            fill="${dough}" ${stroke} stroke-linejoin="round"/>
+          <path d="M17 61 C 30 67, 70 67, 83 61 V69 C 83 75, 70 79, 50 79 C 30 79, 17 75, 17 69 Z"
+            fill="${accent}" opacity=".5"/>
+          <rect x="22" y="46" width="6" height="15" rx="3" fill="${accent}"/>
+          <rect x="35" y="47" width="5" height="10" rx="2.5" fill="${accent}"/>
+          <rect x="61" y="46" width="6" height="13" rx="3" fill="${accent}"/>
+          <rect x="73" y="47" width="5" height="9" rx="2.5" fill="${accent}"/>
+          <ellipse cx="50" cy="46" rx="35" ry="10" fill="${accent}" ${stroke}/>
+          <ellipse cx="40" cy="42" rx="16" ry="4.4" fill="rgba(255,255,255,.22)"/>
+          ${speckles('#f6e7cf', [[56, 47, 1.9], [63, 44, 1.6], [48, 50, 1.5], [68, 49, 1.4]])}
+        </svg>`;
+
       case 'thumbprint':
       default:
         return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(r.name)}">
@@ -502,6 +518,7 @@
     { test: /honig/, price: 1.0 },
     { test: /ahornsirup|sirup/, price: 1.4 },
     { test: /mehl/, price: 0.09 },
+    { test: /puddingpulver/, per: 'stk', price: 0.35 },
     { test: /backpulver/, per: 'stk', price: 0.08 },
     { test: /hefe/, per: 'stk', price: 0.15 },
     { test: /speisestarke|starke/, price: 0.3 },
@@ -509,6 +526,7 @@
     { test: /blatterteig/, per: 'stk', price: 1.6 },
     { test: /eigelb|eiweiss|eier|(^|\s)ei(\s|$)/, per: 'stk', price: 0.32 },
     { test: /buttermilch/, price: 0.1 },
+    { test: /(raps|sonnenblumen|keim|oliven)ol/, price: 0.6 },
     { test: /butter/, price: 0.9 },
     { test: /margarine/, price: 0.55 },
     { test: /palmin/, price: 0.9 },
@@ -1144,12 +1162,12 @@
 
   // Reihenfolge = Reihenfolge im Supermarkt. Erster Treffer gewinnt.
   const LIST_GROUPS = [
-    { title: 'Mehl & Backzutaten', words: ['mehl', 'backpulver', 'speisestärke', 'stärke', 'haferflocken', 'blätterteig', 'grieß', 'hefe'] },
+    { title: 'Mehl & Backzutaten', words: ['mehl', 'backpulver', 'puddingpulver', 'speisestärke', 'stärke', 'haferflocken', 'blätterteig', 'grieß', 'hefe'] },
     { title: 'Zucker & Süßes', words: ['zucker', 'honig', 'sirup', 'marzipan', 'nougat', 'nutella'] },
     { title: 'Schokolade & Kuvertüre', words: ['schokolade', 'kuvertüre', 'glasur', 'kakao'] },
     { title: 'Nüsse & Mandeln', words: ['mandel', 'nuss', 'haselnuss', 'walnuss', 'kokos', 'krokant'] },
     { title: 'Obst & Marmelade', words: ['konfitüre', 'marmelade', 'gelee', 'orange', 'zitrone', 'himbeer', 'johannisbeer', 'kirsche', 'aprikose', 'erdbeer', 'apfel', 'rosine', 'saft'] },
-    { title: 'Fette, Eier & Milch', words: ['butter', 'margarine', 'palmin', 'frischkäse', 'sahne', 'milch', 'drink', 'eigelb', 'eiweiß', 'eier', 'ei'] },
+    { title: 'Fette, Eier & Milch', words: ['butter', 'margarine', 'palmin', 'frischkäse', 'quark', 'schmand', 'rapsol', 'sahne', 'milch', 'drink', 'eigelb', 'eiweiß', 'eier', 'ei'] },
     { title: 'Gewürze & Aromen', words: ['zimt', 'nelken', 'salz', 'vanille', 'schale', 'abrieb', 'gewürz'] }
   ];
 
@@ -1454,7 +1472,8 @@
     { key: 'omas', label: 'Omas Klassiker', hint: 'Vier Sorten für die Blechdose', ids: ['vanillekipferl', 'zimtsterne', 'spritzgebaeck', 'heidesand'] },
     { key: 'schnell', label: 'Schnelle Runde', hint: 'Drei Sorten ohne Wartezeit', ids: ['vegane-hafer-kekse', 'kokosmakronen', 'haferflockenkekse'] },
     { key: 'schoko', label: 'Schoko & Nuss', hint: 'Drei Sorten für Naschkatzen', ids: ['spritzgebaeck', 'brownie-cookies', 'schoko-nuss-cookies'] },
-    { key: 'fruehstueck', label: 'Waffeln & Pancakes', hint: 'Frühstück und Kaffeetafel', ids: ['herzwaffeln', 'buttermilch-pancakes', 'apfel-waffeln'] }
+    { key: 'fruehstueck', label: 'Waffeln & Pancakes', hint: 'Frühstück und Kaffeetafel', ids: ['herzwaffeln', 'buttermilch-pancakes', 'apfel-waffeln'] },
+    { key: 'kuchen', label: 'Kuchen & Blech', hint: 'Drei Gebäcke für die Kaffeetafel', ids: ['schokokuchen-ruckzuck', 'marmorkuchen', 'brownies'] }
   ];
 
   // Zwei Wege durch den Backtag: eine Sorte in Ruhe oder mehrere parallel.
@@ -2574,6 +2593,10 @@
       return `Teig zwischen zwei Lagen Backpapier ${r.shape === 'star' ? '8 mm' : '4–6 mm'} dick ausrollen und mit dem ${r.ausstecher.d}-cm-Ausstecher ausstechen.`;
     }
     if (r.shape === 'crescent') return 'Teig zu Rollen formen, in 1 cm dicke Scheiben schneiden und jede Scheibe zum Hörnchen rollen.';
+    if (r.shape === 'loaf' || r.shape === 'cake') return 'Teig in die gefettete Form füllen, glatt streichen und auf mittlerer Schiene backen.';
+    if (r.shape === 'crumble') return 'Teig aufs Blech streichen, belegen, bestreuen und backen.';
+    if (r.shape === 'muffin') return 'Teig in die Förmchen füllen – höchstens zu zwei Dritteln.';
+    if (r.shape === 'bun' || r.shape === 'roll') return 'Teig teilen, formen und mit Abstand in die Form setzen.';
     return 'Teig ausrollen, Plätzchen formen und mit 2 cm Abstand aufs Blech legen.';
   }
 
@@ -2962,17 +2985,21 @@
     { key: 'honig', label: 'Honig', test: /honig/ },
     { key: 'ahornsirup', label: 'Ahornsirup', test: /ahornsirup/ },
     { key: 'mehl', label: 'Mehl', test: /mehl/ },
+    { key: 'puddingpulver', label: 'Puddingpulver', test: /puddingpulver/ },
     { key: 'backpulver', label: 'Backpulver', test: /backpulver/ },
     { key: 'speisestaerke', label: 'Speisestärke', test: /speisestarke/ },
     { key: 'haferflocken', label: 'Haferflocken', test: /haferflocken/ },
     { key: 'blaetterteig', label: 'Blätterteig', test: /blatterteig/ },
     { key: 'eier', label: 'Eier', test: /\bei(er|gelb|weiss)?\b/ },
+    { key: 'oel', label: 'Öl', test: /(raps|sonnenblumen|keim|oliven)ol|(^|\s)ol(\s|$)/ },
     { key: 'butter', label: 'Butter', test: /butter/ },
     { key: 'margarine', label: 'Margarine', test: /margarine/ },
     { key: 'palmin', label: 'Palmin', test: /palmin/ },
+    { key: 'schmand', label: 'Schmand', test: /schmand/ },
     { key: 'sahne', label: 'Sahne', test: /sahne/ },
     { key: 'milch', label: 'Milch', test: /milch/ },
     { key: 'haferdrink', label: 'Haferdrink', test: /haferdrink/ },
+    { key: 'quark', label: 'Quark', test: /quark/ },
     { key: 'frischkaese', label: 'Frischkäse', test: /frischkase/ },
     { key: 'salz', label: 'Salz', test: /salz/ },
     { key: 'rosinen', label: 'Rosinen', test: /rosine/ },
@@ -3062,7 +3089,7 @@
   }
 
   // Für welche Zutaten die Menge in Stück oder Millilitern zählt (sonst Gramm).
-  const PANTRY_ML = new Set(['kokosoel', 'himbeersaft', 'himbeersirup', 'kirschsaft', 'kirschwasser', 'limettensaft', 'ahornsirup', 'sahne', 'milch', 'haferdrink', 'vanilleextrakt']);
+  const PANTRY_ML = new Set(['kokosoel', 'oel', 'himbeersaft', 'himbeersirup', 'kirschsaft', 'kirschwasser', 'limettensaft', 'ahornsirup', 'sahne', 'milch', 'haferdrink', 'vanilleextrakt']);
   const PANTRY_STK = new Set(['eier', 'zitrone', 'orange', 'schwarztee']);
 
   const pantryUnit = (key) => (PANTRY_STK.has(key) ? 'stk' : PANTRY_ML.has(key) ? 'ml' : 'g');
