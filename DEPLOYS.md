@@ -41,6 +41,7 @@ Weitere Adressen gibt es nicht. Die frühere Freebuff-Subdomain
 | 26.11.2026 | Für Suchmaschinen vorbereitet: `robots.txt` (Freigabe + Sitemap-Verweis) und `sitemap.xml` (Startseite, `/downloads/`) veröffentlicht, Canonical-Angabe auf der Download-Seite; Startseite und Offline-Hülle unverändert ausgeliefert. Nächster Schritt von Hand: Sitemap in der Google Search Console eintragen | `12187cd` |
 | 26.11.2026 | Search-Console-Verifizierung: `google-site-verification`-Tag in der Startseite, Canonical- und `robots`-Angabe ergänzt, Offline-Hülle v18; alle 18 Dateien live byte-genau geprüft | `eda691c` |
 | 27.11.2026 | Suchmaschinen-Icon: echte Favicons (`favicon.ico` 16/32/48 px, PNG 48–512 px) statt `data:`-URI, Icon-Links im `head`, WebSite-JSON-LD für den Namen „Keksdose“, Offline-Hülle v19; 25 Dateien veröffentlicht, Icon-Dateien live byte-genau geprüft | `46474ac` |
+| 30.11.2026 | Vier Gebäcke (Schokokuchen ruckzuck nach dem Thermomix-Backbuch, Marmorkuchen, Käsekuchen, Brownies), 47 Rezepte; Veröffentlichung automatisiert (`deploy-pages.yml`, `tools/stamp.mjs`), dieser Stand von Hand über den Cloudflare-Zugang veröffentlicht | `e7d993e` |
 
 ## Hinweise
 
